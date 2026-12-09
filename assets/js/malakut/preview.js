@@ -1,4 +1,5 @@
 import { calculateContext, civilDateInTimeZone, cssRGB, formatTime, sampleSky } from './solar-20260830.js';
+import { createOrbitGlow } from './orbit-glow.js?v=20261209-orbit';
 
 // The preview always uses public city coordinates. A matching IANA zone is a suggestion.
 const cities = [
@@ -36,17 +37,41 @@ const stage = document.querySelector('[data-malakut-sky]');
 const select = stage.querySelector('select');
 const phase = stage.querySelector('[data-phase]');
 const clock = stage.querySelector('[data-city-time]');
+const orbit = stage.querySelector('.malakut-orbit');
+const rise = orbit.querySelector('[data-sunrise]');
+const set = orbit.querySelector('[data-sunset]');
+const glow = createOrbitGlow(orbit.querySelector('canvas'));
 const localZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 for (const [name, zone] of cities) select.add(new Option(name, zone));
 if (cities.some(([, zone]) => zone === localZone)) select.value = localZone;
+
+/** Map elapsed daylight onto the illustration and show the selected city's actual boundaries. */
+function renderOrbit({ sunrise, sunset }, now, timeZone) {
+  rise.textContent = formatTime(sunrise, timeZone);
+  rise.dateTime = sunrise.toISOString();
+  set.textContent = formatTime(sunset, timeZone);
+  set.dateTime = sunset.toISOString();
+
+  const daylight = (now - sunrise) / (sunset - sunrise);
+  const visible = daylight >= 0 && daylight <= 1;
+  orbit.toggleAttribute('data-night', !visible);
+  if (visible) {
+    const x = .12 + .76 * daylight;
+    const y = .79 - .63 * Math.sqrt(1 - (2 * daylight - 1) ** 2);
+    orbit.style.setProperty('--sun-x', `${100 * x}%`);
+    orbit.style.setProperty('--sun-y', `${100 * y}%`);
+    glow?.(x, y);
+  }
+  orbit.hidden = false;
+}
 
 /** Render the same three sky samples as the solar reference for the chosen city. */
 function renderSky() {
   const [, timeZone, latitude, longitude, altitudeMetres] = cities[select.selectedIndex];
   const now = new Date();
   try {
-    const { current, next } = calculateContext({
+    const { current, next, schedule } = calculateContext({
       dateISO: civilDateInTimeZone(now, timeZone), latitude, longitude, altitudeMetres, timeZone
     }, now);
     const progress = Math.min(1, Math.max(0, (now - current.date) / (next.date - current.date)));
@@ -54,12 +79,13 @@ function renderSky() {
     stage.style.setProperty('--sky-past', cssRGB(sampleSky(current.id, progress - .4)));
     stage.style.setProperty('--sky-now', cssRGB(sampleSky(current.id, progress)));
     stage.style.setProperty('--sky-next', cssRGB(sampleSky(current.id, progress + .12 + .28 * imminent)));
-    stage.style.setProperty('--phase-progress', `${100 * progress}%`);
+    renderOrbit(schedule, now, timeZone);
     if (phase.textContent !== current.phaseName) phase.textContent = current.phaseName;
     clock.textContent = formatTime(now, timeZone);
     clock.dateTime = now.toISOString();
   } catch {
-    for (const property of ['--sky-past', '--sky-now', '--sky-next', '--phase-progress']) stage.style.removeProperty(property);
+    for (const property of ['--sky-past', '--sky-now', '--sky-next']) stage.style.removeProperty(property);
+    orbit.hidden = true;
     phase.textContent = 'Solar preview unavailable';
     clock.textContent = '';
     clock.removeAttribute('datetime');

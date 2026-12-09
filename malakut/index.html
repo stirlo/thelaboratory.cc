@@ -5,7 +5,7 @@ description: Local solar prayer times for iPhone and iPad.
 permalink: /malakut/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/malakut-sky.css' | relative_url }}?v=20261209-dial">
+<link rel="stylesheet" href="{{ '/assets/css/malakut-sky.css' | relative_url }}?v=20261209-orbit">
 <article class="malakut-page">
   <header class="malakut-sky" data-malakut-sky>
     <div class="malakut-intro">
@@ -16,7 +16,16 @@ permalink: /malakut/
       <label for="malakut-city">Preview city</label>
       <select id="malakut-city"></select>
       <p class="malakut-phase"><span role="status" data-phase></span><time data-city-time></time></p>
-      <div class="malakut-horizon" aria-hidden="true"><span></span></div>
+      <div class="malakut-orbit" hidden>
+        <div class="malakut-horizon" aria-hidden="true">
+          <canvas width="360" height="90"></canvas>
+          <span class="malakut-sun"></span>
+        </div>
+        <dl class="malakut-solar-times">
+          <div><dt>Sunrise</dt><dd><time data-sunrise></time></dd></div>
+          <div><dt>Sunset</dt><dd><time data-sunset></time></dd></div>
+        </dl>
+      </div>
       <p class="malakut-note">The preview uses the selected city. Your choice stays in this tab.</p>
     </div>
   </header>
@@ -33,4 +42,4 @@ permalink: /malakut/
     </div>
   </section>
 </article>
-<script type="module" src="{{ '/assets/js/malakut/preview.js' | relative_url }}?v=20261209"></script>
+<script type="module" src="{{ '/assets/js/malakut/preview.js' | relative_url }}?v=20261209-orbit"></script>

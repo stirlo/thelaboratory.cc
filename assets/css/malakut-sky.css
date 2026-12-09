@@ -50,8 +50,35 @@
 .malakut-phase { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin: 1rem 0 .75rem; }
 .malakut-phase [data-phase] { color: var(--sun-glow); }
 .malakut-phase time { font-variant-numeric: tabular-nums; }
-.malakut-horizon { position: relative; margin: .75rem .35rem; height: 1px; background: linear-gradient(90deg, var(--dial-copper), var(--dial-teal)); }
-.malakut-horizon span { position: absolute; top: 50%; left: var(--phase-progress, 0%); width: .75rem; height: .75rem; background: radial-gradient(circle at 35% 30%, white, var(--sun-glow) 55%, var(--sun-edge)); border-radius: 50%; transform: translate(-50%, -50%); }
+.malakut-horizon {
+  position: relative;
+  aspect-ratio: 4;
+  margin-top: .65rem;
+  background: linear-gradient(90deg, var(--dial-copper), var(--dial-teal)) center 79% / 76% 1px no-repeat;
+}
+.malakut-horizon::before {
+  content: "";
+  position: absolute;
+  inset: 16% 12% 21%;
+  border: 1px dashed var(--dial-orbit);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.malakut-horizon canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.malakut-sun {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: .75rem;
+  height: .75rem;
+  background: radial-gradient(circle at 35% 30%, white, var(--sun-glow) 55%, var(--sun-edge));
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.malakut-orbit[data-night] :is(canvas, .malakut-sun) { visibility: hidden; }
+.malakut-solar-times { display: flex; justify-content: space-between; gap: 1rem; margin: 0; font-size: .85rem; }
+.malakut-solar-times div:last-child { text-align: right; }
+.malakut-solar-times dd { margin: 0; font-variant-numeric: tabular-nums; }
 .malakut-note { margin: 1rem 0 0; font-size: .85rem; }
 .malakut-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; padding-block: 2rem; }
 .malakut-details h2 { margin: 0; }
