@@ -1,4 +1,13 @@
-.malakut-page { padding-block: clamp(1.5rem, 5vw, 4rem); }
+.malakut-page {
+  /* The native Malakut dial's globe, orbit and sun colours. */
+  --dial-forest: #162a24;
+  --dial-copper: #c17a3a;
+  --dial-teal: #4fa88c;
+  --dial-orbit: #6fbfa8;
+  --sun-glow: #ffb066;
+  --sun-edge: #ff5a1f;
+  padding-block: clamp(1.5rem, 5vw, 4rem);
+}
 .malakut-sky {
   --sky-past: #182554;
   --sky-now: #392557;
@@ -14,8 +23,10 @@
 }
 .malakut-intro, .malakut-readout {
   padding: clamp(1rem, 3vw, 1.65rem);
-  background: rgb(8 12 32 / .82);
+  background: var(--dial-forest);
+  border-top: 1px solid var(--dial-orbit);
 }
+.malakut-intro { border-image: linear-gradient(90deg, var(--dial-copper), var(--dial-teal)) 1; }
 .malakut-intro h1 {
   margin: 0;
   color: inherit;
@@ -31,15 +42,16 @@
   margin-top: .35rem;
   padding: .5rem .65rem;
   font: inherit;
-  color: #101628;
+  color: var(--dial-forest);
   background: #f7f5ef;
-  border: 1px solid currentColor;
+  border: 1px solid var(--dial-orbit);
 }
-.malakut-readout select:focus-visible { outline: 2px solid #f7f5ef; outline-offset: 4px; }
+.malakut-readout select:focus-visible { outline: 2px solid var(--sun-glow); outline-offset: 4px; }
 .malakut-phase { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; margin: 1rem 0 .75rem; }
+.malakut-phase [data-phase] { color: var(--sun-glow); }
 .malakut-phase time { font-variant-numeric: tabular-nums; }
-.malakut-horizon { position: relative; margin: .75rem .35rem; height: 1px; background: rgb(247 245 239 / .5); }
-.malakut-horizon span { position: absolute; top: 50%; left: var(--phase-progress, 0%); width: .75rem; height: .75rem; background: #f7f5ef; border-radius: 50%; transform: translate(-50%, -50%); }
+.malakut-horizon { position: relative; margin: .75rem .35rem; height: 1px; background: linear-gradient(90deg, var(--dial-copper), var(--dial-teal)); }
+.malakut-horizon span { position: absolute; top: 50%; left: var(--phase-progress, 0%); width: .75rem; height: .75rem; background: radial-gradient(circle at 35% 30%, white, var(--sun-glow) 55%, var(--sun-edge)); border-radius: 50%; transform: translate(-50%, -50%); }
 .malakut-note { margin: 1rem 0 0; font-size: .85rem; }
 .malakut-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; padding-block: 2rem; }
 .malakut-details h2 { margin: 0; }
