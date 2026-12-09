@@ -1,0 +1,35 @@
+---
+layout: default
+title: Malakut
+description: Local solar prayer times and offline Qur’an reading for iPhone and iPad.
+permalink: /malakut/
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/malakut-sky.css' | relative_url }}?v=20261209">
+<article class="malakut-page">
+  <header class="malakut-sky" data-malakut-sky>
+    <div class="malakut-intro">
+      <h1>Malakut</h1>
+      <p>Local solar prayer times and offline Qur’an reading.</p>
+    </div>
+    <div class="malakut-readout" hidden>
+      <label for="malakut-city">Preview city</label>
+      <select id="malakut-city"></select>
+      <p class="malakut-phase"><span role="status" data-phase></span><time data-city-time></time></p>
+      <div class="malakut-horizon" aria-hidden="true"><span></span></div>
+      <p class="malakut-note">The preview uses the selected city. Your choice stays in this tab.</p>
+    </div>
+  </header>
+  <section class="malakut-details">
+    <div>
+      <h2>Prayer times and reading</h2>
+      <p>See the current and next prayer period on the app’s dial, with widgets, Live Activities and Apple Watch complications. Read the Qur’an offline in Arabic, English, transliteration or parallel view.</p>
+    </div>
+    <div>
+      <h2>Preparing for release</h2>
+      <p>The iPad widget and device checks are in progress.</p>
+      <p><a href="https://stirlo.github.io/adhan-swift/">Open the full solar demo</a></p>
+    </div>
+  </section>
+</article>
+<script type="module" src="{{ '/assets/js/malakut/preview.js' | relative_url }}?v=20261209"></script>
