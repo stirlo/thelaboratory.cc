@@ -7,7 +7,7 @@ description: >-
 baseurl: ""
 url: "https://thelaboratory.cc"
 timezone: UTC
-asset_version: "20260830-6"
+asset_version: "20261210-knife-1"
 
 # Theme
 theme: minima

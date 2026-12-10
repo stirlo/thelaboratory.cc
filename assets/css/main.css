@@ -167,25 +167,109 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .nav-links a { text-decoration: none; }
 
+/* Two contacts and a hinged copper blade make the selected position visible. */
 .theme-toggle {
-  min-width: 78px;
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  padding: 7px 9px;
+  --blade-angle: -67deg;
+  --day-lamp: #b6f4a2;
+  --night-lamp: #555f5b;
+  width: 82px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
   background: transparent;
-  color: var(--ink);
+  color: #f1f0e5;
   cursor: pointer;
-  font: 700 .62rem/1 var(--mono);
-  letter-spacing: .05em;
+  touch-action: pan-y;
+  font: 700 .54rem/1 var(--mono);
+  letter-spacing: .03em;
+  text-transform: none;
 }
 
-.theme-toggle__night { display: none; }
-:root[data-theme="dark"] .theme-toggle__day { display: none; }
-:root[data-theme="dark"] .theme-toggle__night { display: inline; }
+:root[data-theme="dark"] .theme-toggle { --blade-angle: 67deg; --day-lamp: #555f5b; --night-lamp: #8ee9f2; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle__day { display: none; }
-  :root:not([data-theme="light"]) .theme-toggle__night { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle { --blade-angle: 67deg; --day-lamp: #555f5b; --night-lamp: #8ee9f2; }
 }
+
+.theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.theme-toggle__plate {
+  position: relative;
+  display: block;
+  height: 36px;
+  border: 1px solid #697571;
+  border-radius: 3px;
+  background: linear-gradient(165deg, #394746, #1b2627 67%, #253130);
+  box-shadow: inset 0 1px #8e9995, 0 2px 2px #0004;
+}
+
+.theme-toggle__day, .theme-toggle__night { position: absolute; top: 5px; }
+.theme-toggle__day { left: 10px; }
+.theme-toggle__night { right: 8px; }
+
+.theme-toggle__day::after, .theme-toggle__night::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transition: background-color 140ms ease;
+}
+
+.theme-toggle__day::after { right: -7px; background: var(--day-lamp); }
+.theme-toggle__night::before { left: -7px; background: var(--night-lamp); }
+
+.theme-toggle__screw, .theme-toggle__pivot {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #1d2a2b;
+  background: linear-gradient(135deg, #afbab6 43%, #243234 45% 55%, #7b8a85 57%);
+}
+
+.theme-toggle__screw { width: 6px; height: 6px; bottom: 4px; }
+.theme-toggle__screw--left { left: 4px; }
+.theme-toggle__screw--right { right: 4px; }
+
+.theme-toggle__jaw {
+  position: absolute;
+  bottom: 9px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #42291d;
+  background: linear-gradient(90deg, #5d3928, #c88a60 45% 70%, #704630);
+}
+
+.theme-toggle__jaw--day { left: 14px; }
+.theme-toggle__jaw--night { right: 14px; }
+
+.theme-toggle__blade {
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 6px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6b412b, #efb385 42% 62%, #9b5b39);
+  box-shadow: 1px 0 2px #0008;
+  transform-origin: center calc(100% - 2px);
+  transform: rotate(var(--drag-angle, var(--blade-angle)));
+  transition: transform 210ms cubic-bezier(.28,.76,.38,1.15);
+}
+
+.theme-toggle__blade::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  width: 8px;
+  height: 9px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(#111819 0 2px, #3e4b48 2px 3px);
+}
+
+.theme-toggle[data-dragging] .theme-toggle__blade { transition: none; }
+
+.theme-toggle__pivot { left: calc(50% - 4px); bottom: 4px; width: 8px; height: 8px; }
 
 .content { min-height: calc(100vh - 230px); }
 
@@ -526,7 +610,6 @@ section { margin-block: clamp(72px, 10vw, 132px); }
   .site-logo > span:last-child { display: none; }
   .nav-links { justify-content: flex-end; flex-wrap: wrap; gap: 14px; }
   .nav-links a:nth-child(4) { display: none; }
-  .theme-toggle { min-width: 66px; }
   .welcome-section { min-height: 640px; padding-top: 76px; }
   .site-welcome { font-size: clamp(3.2rem, 15vw, 4rem); letter-spacing: -.055em; }
   .section-heading { grid-template-columns: 1fr; gap: 14px; }
