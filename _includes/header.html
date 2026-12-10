@@ -10,9 +10,17 @@
       <a href="{{ '/#projects' | relative_url }}">Projects</a>
       <a href="{{ '/status/' | relative_url }}">Status</a>
       <a href="https://tfp.la">TFP</a>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch colour theme">
-        <span class="theme-toggle__day" aria-hidden="true">DAY</span>
-        <span class="theme-toggle__night" aria-hidden="true">NIGHT</span>
+      <button class="theme-toggle" type="button" role="switch" aria-label="Night mode" aria-checked="false">
+        <span class="theme-toggle__plate" aria-hidden="true">
+          <span class="theme-toggle__screw theme-toggle__screw--left"></span>
+          <span class="theme-toggle__screw theme-toggle__screw--right"></span>
+          <span class="theme-toggle__day">Day</span>
+          <span class="theme-toggle__night">Night</span>
+          <span class="theme-toggle__jaw theme-toggle__jaw--day"></span>
+          <span class="theme-toggle__jaw theme-toggle__jaw--night"></span>
+          <span class="theme-toggle__blade"></span>
+          <span class="theme-toggle__pivot"></span>
+        </span>
       </button>
     </nav>
   </div>
