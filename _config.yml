@@ -79,3 +79,5 @@ exclude:
   - "*.zip"
   - "*.mvg"
   - _sass
+  - index.old.html
+  - colour_scheme_test.html
